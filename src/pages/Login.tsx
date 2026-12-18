@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable/index";
+import { Button } from "@/components/Button";
 import { toast } from "sonner";
 import { Truck, Mail, Lock, Loader2, Eye, EyeOff, Building2 } from "lucide-react";
 import logoAsset from "@/assets/piaui-log-logo.png.asset.json";
@@ -55,10 +57,20 @@ export default function Login() {
 
   async function google() {
     setLoading(true);
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google", options: { redirectTo: `${window.location.origin}/` },
-    });
-    if (error) { toast.error(error.message); setLoading(false); }
+    try {
+      const result = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+      });
+      if (result.error) throw result.error;
+      if (result.redirected) return;
+      const { data, error } = await supabase.auth.getUser();
+      if (error) throw error;
+      if (data.user) nav("/");
+    } catch {
+      toast.error("Não foi possível continuar com Google. Tente novamente.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function forgotPassword() {
@@ -98,11 +110,11 @@ export default function Login() {
             <img src={logoUrl} alt="Piauí Log" className="h-14 w-auto" />
           </div>
 
-          <button type="button" onClick={google} disabled={loading}
-            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-md border border-border bg-background hover:bg-muted/60 text-sm font-medium transition">
-            <svg className="size-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.99.66-2.25 1.06-3.72 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.11A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.45.34-2.11V7.05H2.18A11 11 0 0 0 1 12c0 1.77.42 3.45 1.18 4.95l3.66-2.84Z"/><path fill="#EA4335" d="M12 5.4c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.05l3.66 2.84C6.71 7.33 9.14 5.4 12 5.4Z"/></svg>
+          <Button type="button" variant="outline" onClick={google} disabled={loading}
+            className="w-full gap-[10px] px-3 py-2.5 border-[#8E918F] bg-[#131314] text-[#E3E3E3] hover:bg-[#1F1F1F] text-sm leading-5 font-medium">
+            <svg aria-hidden="true" className="size-[18px] shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
             Continuar com Google
-          </button>
+          </Button>
 
           <div className="relative text-center text-xs text-muted-foreground">
             <span className="bg-card px-2 relative z-10">ou com email</span>
