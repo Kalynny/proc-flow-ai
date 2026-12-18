@@ -10,7 +10,7 @@ export function codigoNum(codigo: string): number {
 }
 
 export const DEPARTAMENTOS = [
-  "Financeiro", "Operacional", "Faturamento", "Frota", "Recursos Humanos", "Monitoramento", "Gerenciamento de Risco",
+  "Financeiro", "Operacional", "Faturamento", "Frota", "RH", "Recursos Humanos", "Monitoramento", "Gerenciamento de Risco",
 ] as const;
 export type Departamento = (typeof DEPARTAMENTOS)[number];
 
