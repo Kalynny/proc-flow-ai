@@ -84,7 +84,7 @@ export default function Login() {
           <h1 className="text-4xl font-bold leading-tight mb-4">Treinamentos<br/><span className="text-primary">automatizados por IA</span></h1>
           <p className="text-muted-foreground max-w-md">Vídeos, PDFs e QR Codes gerados automaticamente. Treinamento padronizado para toda a operação da transportadora.</p>
         </div>
-        <div className="relative text-xs text-muted-foreground">© Portal de Conhecimento</div>
+        <div className="relative text-xs text-muted-foreground">© Portal de Conhecimento - Advance</div>
       </div>
 
       <div className="grid place-items-center p-6">
