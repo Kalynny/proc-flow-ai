@@ -21,16 +21,17 @@ export type Database = {
           id: string
           procedimento_id: string
           responsavel: string | null
-          snapshot: Json
+          snapshot: NonNullable<Json>
           versao: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
           id?: string
           procedimento_id: string
           responsavel?: string | null
-          snapshot: Json
+          snapshot: NonNullable<Json>
           versao: string
         }
         Update: {
@@ -39,7 +40,7 @@ export type Database = {
           id?: string
           procedimento_id?: string
           responsavel?: string | null
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           versao?: string
         }
         Relationships: [
@@ -54,16 +55,16 @@ export type Database = {
       }
       procedimentos: {
         Row: {
-          alertas: Json
+          alertas: NonNullable<Json>
           codigo: string
           created_at: string
           created_by: string | null
           google_drive_url: string | null
           id: string
           objetivo: string | null
-          passo_a_passo: Json
+          passo_a_passo: NonNullable<Json>
           pdf_url: string | null
-          problemas_comuns: Json
+          problemas_comuns: NonNullable<Json>
           qr_code_url: string | null
           responsavel: string | null
           setor: string
@@ -74,17 +75,18 @@ export type Database = {
           versao: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
-          alertas?: Json
+          alertas?: NonNullable<Json>
           codigo: string
           created_at?: string
           created_by?: string | null
           google_drive_url?: string | null
           id?: string
           objetivo?: string | null
-          passo_a_passo?: Json
+          passo_a_passo?: NonNullable<Json>
           pdf_url?: string | null
-          problemas_comuns?: Json
+          problemas_comuns?: NonNullable<Json>
           qr_code_url?: string | null
           responsavel?: string | null
           setor: string
@@ -96,16 +98,16 @@ export type Database = {
           video_url?: string | null
         }
         Update: {
-          alertas?: Json
+          alertas?: NonNullable<Json>
           codigo?: string
           created_at?: string
           created_by?: string | null
           google_drive_url?: string | null
           id?: string
           objetivo?: string | null
-          passo_a_passo?: Json
+          passo_a_passo?: NonNullable<Json>
           pdf_url?: string | null
-          problemas_comuns?: Json
+          problemas_comuns?: NonNullable<Json>
           qr_code_url?: string | null
           responsavel?: string | null
           setor?: string
@@ -126,6 +128,7 @@ export type Database = {
           full_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           departamento?: string | null
@@ -151,6 +154,7 @@ export type Database = {
           ordem: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           departamento?: string | null
@@ -178,6 +182,7 @@ export type Database = {
           setor_id: string
           sistema_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -221,6 +226,7 @@ export type Database = {
           ordem: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           descricao?: string | null
@@ -249,6 +255,7 @@ export type Database = {
           ordem: number
           setor_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -277,21 +284,22 @@ export type Database = {
         Row: {
           id: string
           procedimento_id: string
-          questoes: Json
+          questoes: NonNullable<Json>
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           procedimento_id: string
-          questoes?: Json
+          questoes?: NonNullable<Json>
           titulo: string
           updated_at?: string
         }
         Update: {
           id?: string
           procedimento_id?: string
-          questoes?: Json
+          questoes?: NonNullable<Json>
           titulo?: string
           updated_at?: string
         }
@@ -308,15 +316,16 @@ export type Database = {
       treinamento_gabaritos: {
         Row: {
           avaliacao_id: string
-          respostas: Json
+          respostas: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           avaliacao_id: string
-          respostas: Json
+          respostas: NonNullable<Json>
         }
         Update: {
           avaliacao_id?: string
-          respostas?: Json
+          respostas?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -332,24 +341,25 @@ export type Database = {
         Row: {
           avaliacao: string
           colaborador: string
-          gabarito: Json
-          questoes: Json
+          gabarito: NonNullable<Json>
+          questoes: NonNullable<Json>
           resultado_id: string
           treinamento: string
         }
+        ComputedFields: never
         Insert: {
           avaliacao: string
           colaborador: string
-          gabarito: Json
-          questoes: Json
+          gabarito: NonNullable<Json>
+          questoes: NonNullable<Json>
           resultado_id: string
           treinamento: string
         }
         Update: {
           avaliacao?: string
           colaborador?: string
-          gabarito?: Json
-          questoes?: Json
+          gabarito?: NonNullable<Json>
+          questoes?: NonNullable<Json>
           resultado_id?: string
           treinamento?: string
         }
@@ -370,17 +380,18 @@ export type Database = {
           created_at: string
           id: string
           procedimento_id: string
-          respostas: Json
+          respostas: NonNullable<Json>
           total: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acertos: number
           avaliacao_id: string
           created_at?: string
           id?: string
           procedimento_id: string
-          respostas: Json
+          respostas: NonNullable<Json>
           total: number
           user_id: string
         }
@@ -390,7 +401,7 @@ export type Database = {
           created_at?: string
           id?: string
           procedimento_id?: string
-          respostas?: Json
+          respostas?: NonNullable<Json>
           total?: number
           user_id?: string
         }
@@ -418,6 +429,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -439,6 +451,7 @@ export type Database = {
           setor: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -460,6 +473,7 @@ export type Database = {
           sistema: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -503,7 +517,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      listar_resultados_gestor: { Args: never; Returns: Json }
+      listar_resultados_gestor: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       salvar_avaliacao_treinamento: {
         Args: {
           _gabarito: Json
